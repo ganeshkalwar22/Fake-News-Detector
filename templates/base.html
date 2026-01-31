@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detector</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 30px;
+            justify-content: center;
+        }
+
+        .container {
+            position: absolute;
+            left: 45%;
+            top: 40%;
+            transform: translate(-50%, -50%);
+
+        }
+
+        .input {
+            display: flex;
+            flex-direction: column;
+            margin-top: 30px;
+        }
+
+        .input textarea {
+            border-radius: 12px;
+            background: #efecec;
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            margin-bottom: 15px;
+            margin-left: 50px;
+        }
+
+        .btn {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            width: 60%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            height: 35px;
+            margin-left: 70px;
+        }
+        .out{
+            width: 80%;
+            height: 20%;
+            display: flex;
+            flex-direction: row;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Fake News Detector </h1>
+        </div>
+        <form method="POST">
+            <div class="input">
+                <label for="text_input"> Enter the News Article</label>
+                <textarea name="text_input" id="text_input" rows="5" cols="50" required></textarea>
+            </div>
+            <button type="submit" class="btn"> Detect</button>
+        </form>
+    </div>
+    <div class="out">
+    {% if Result %}
+    <h3>This  is   <b>{{Result}}</b>  News</h3>
+    {% endif %}
+    </div>
+    <script>
+        if (performance.navigation.type === 1) {
+            window.location = "/";
+        }
+    </script>
+</body>
+
+</html>
